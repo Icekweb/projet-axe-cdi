@@ -1,0 +1,7 @@
+# Fichiers et dossiers à ne pas envoyer sur GitHub
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log

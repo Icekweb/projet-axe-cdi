@@ -1,0 +1,448 @@
+/* style.css — Feuille de style du site. */
+
+/* ===== Variables CSS ===== */
+/* --accent change dynamiquement en JavaScript selon la maison choisie. */
+:root {
+    --accent: #c89b3c;        /* couleur dorée par défaut */
+    --fond: #0e1015;
+    --fond-clair: #1a1d27;
+    --texte: #f0e6d2;
+}
+
+/* ===== Base ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.5;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ===== En-tête / navigation (layout en FLEX) ===== */
+.entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px 25px;
+    background: var(--fond-clair);
+    border-bottom: 3px solid var(--accent);
+    /* TRANSITION 1 : la bordure change de couleur en douceur quand --accent change */
+    transition: border-color 0.4s ease;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--texte);
+}
+
+.nav-liens {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.nav-liens a {
+    color: var(--texte);
+    /* TRANSITION 2 : couleur des liens au survol */
+    transition: color 0.25s ease;
+}
+
+.nav-liens a:hover {
+    color: var(--accent);
+}
+
+.nav-liens .user {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.deconnexion {
+    color: var(--accent) !important;
+}
+
+/* ===== Section d'accueil (hero) ===== */
+.hero {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.hero h1 {
+    margin-bottom: 15px;
+}
+
+/* ===== Boutons ===== */
+button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    color: #fff;
+    background: var(--accent);
+    /* TRANSITION 3 : agrandissement et ombre au survol */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* Bouton booster */
+.btn-booster {
+    font-size: 1.1rem;
+}
+
+.message {
+    margin-top: 12px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* ===== Filtres par maison ===== */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+.btn-filtre {
+    background: var(--c, #444);
+    opacity: 0.85;
+}
+
+.btn-filtre:hover {
+    opacity: 1;
+}
+
+/* ===== Grille de cartes (layout en FLEX) ===== */
+.maison-section {
+    margin-bottom: 35px;
+}
+
+.maison-section h2 {
+    border-left: 5px solid currentColor;
+    padding-left: 12px;
+    margin-bottom: 15px;
+}
+
+.grille {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+/* ===== Une carte ===== */
+.carte {
+    width: 160px;
+    background: var(--fond-clair);
+    border-radius: 10px;
+    border-top: 4px solid var(--c, var(--accent));
+    padding: 12px;
+    text-align: center;
+    color: var(--texte);
+    /* TRANSITION 4 : la carte se soulève au survol */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carte:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.carte img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.carte h3 {
+    margin: 8px 0 2px;
+    font-size: 1rem;
+}
+
+.carte .titre {
+    font-size: 0.78rem;
+    opacity: 0.7;
+    font-style: italic;
+    min-height: 2.2em;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    background: var(--c, var(--accent));
+    color: #fff;
+}
+
+/* ===== Page de détail d'une carte ===== */
+#detail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+#detail .splash {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 12px;
+    border: 2px solid var(--accent);
+    transition: border-color 0.4s ease;
+}
+
+#detail .infos {
+    flex: 1;
+    min-width: 250px;
+}
+
+#detail .lore {
+    margin: 15px 0;
+    opacity: 0.85;
+}
+
+.retour {
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* ===== Formulaires (connexion / inscription) ===== */
+.form-page {
+    max-width: 380px;
+    margin: 50px auto;
+    background: var(--fond-clair);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.form-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.form-page label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.9rem;
+}
+
+.form-page input {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #2a2e3a;
+    background: var(--fond);
+    color: var(--texte);
+    /* TRANSITION 5 : bordure de l'input au focus */
+    transition: border-color 0.25s ease;
+}
+
+.form-page input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.erreur {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* ===== Pied de page ===== */
+.pied {
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 0.85rem;
+    opacity: 0.6;
+    border-top: 1px solid #2a2e3a;
+}
+
+/* Indicateur de chargement : un petit cercle qui tourne */
+.chargement {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.chargement::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+    vertical-align: middle;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    /* KEYFRAME 1 : rotation continue (utile pendant le chargement des données) */
+    animation: rotation 0.8s linear infinite;
+}
+
+/* ===== Animations (KEYFRAMES) ===== */
+
+@keyframes rotation {
+    to { transform: rotate(360deg); }
+}
+
+/* ===================================================== */
+/* ===== Hero animé + carrousel (style page Sylas) ===== */
+/* ===================================================== */
+
+/* Section hero plein écran */
+.hero-tilt {
+    position: relative;          /* repère pour le fond animé .hero-bg */
+    overflow: hidden;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--fond); /* fond sombre par défaut (visible pendant le fondu) */
+    background-size: cover;
+    background-position: center;
+}
+
+/* Couche de fond du hero d'accueil : son image change automatiquement (JS) avec un fondu */
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 1;
+    transition: opacity 0.8s ease; /* fondu entre deux champions */
+}
+
+/* Le grand texte qui s'incline en 3D et apparaît avec un effet de balayage */
+.reveal-text {
+    position: relative; /* passe au-dessus du fond .hero-bg */
+    z-index: 2;
+    font-size: 4rem;
+    font-weight: bold;
+    color: #fff;
+    text-align: center;
+    padding: 0 20px;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.9);
+    /* KEYFRAME 2 : effet de balayage (wipe) à l'apparition, comme sur la page Sylas */
+    animation: balayage 2.5s ease-in-out forwards;
+}
+
+@keyframes balayage {
+    from { clip-path: inset(0 100% 0 0); } /* caché au départ */
+    to   { clip-path: inset(0); }          /* entièrement révélé */
+}
+
+/* Titre de section */
+.section-titre {
+    margin: 35px 0 15px;
+    border-left: 5px solid var(--accent);
+    padding-left: 12px;
+    transition: border-color 0.4s ease;
+}
+
+/* Vidéo YouTube responsive (garde le format 16:9 sur tous les écrans) */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ===== Carrousel Swiper ===== */
+.monCarrousel {
+    width: 100%;
+    max-width: 820px;   /* on centre et on limite la largeur */
+    margin: 0 auto;
+    border-radius: 12px;
+}
+
+.monCarrousel .swiper-slide a {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.monCarrousel .swiper-slide img {
+    width: 100%;
+    height: auto;       /* image affichée EN ENTIER, sans être coupée */
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Nom du champion affiché en bas de chaque slide */
+.monCarrousel .slide-nom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    color: #fff;
+    font-weight: bold;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    border-radius: 0 0 12px 12px;
+}
+
+/* Couleur des flèches et de la pagination Swiper = couleur d'accent */
+.monCarrousel .swiper-button-next,
+.monCarrousel .swiper-button-prev,
+.monCarrousel .swiper-pagination-bullet-active {
+    color: var(--accent);
+    background-color: var(--accent);
+}
+
+.monCarrousel .swiper-button-next,
+.monCarrousel .swiper-button-prev {
+    background-color: transparent; /* on garde seulement la flèche colorée */
+}
+
+/* ===================================== */
+/* ===== Page Galerie (tous les héros) ===== */
+/* ===================================== */
+
+/* Fond différent pour le hero de la galerie */
+.galerie-hero {
+    background-image:
+        linear-gradient(rgba(14, 16, 21, 0.45), rgba(14, 16, 21, 0.85)),
+        url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jhin_0.jpg');
+}
